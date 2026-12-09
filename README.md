@@ -21,6 +21,10 @@ Every line in the brief cites the issue it came from.
 
 For how I would set this up in a new role, see [the first 90 days](docs/first-90-days.md).
 
+[Watch](docs/demo.mp4) · [Try](#run-the-brief-check-locally) · [Evidence](briefs/2026-w46-cpo-brief.md)
+
+The captioned demo uses fictional data. It records a workflow, not production readiness.
+
 ## How the weekly loop works
 
 ```mermaid
@@ -52,7 +56,22 @@ It checks three rules from [copilot-instructions.md](.github/copilot-instruction
 
 It also lists open issues the brief leaves out, as a prompt rather than a failure. It cannot tell whether a line is a fair reading of its issue. The Chief of Staff still does that.
 
-To run it yourself: `python scripts/check_brief.py --issues-json tests/fixtures/issues-2026-w46.json`. The tests are in [tests/](tests/) and use only the Python standard library.
+## Run the brief check locally
+
+Requires Git and Python 3.10 or later. No packages, GitHub token, Copilot subscription or API keys are needed for the saved fictional example. From a directory where you want the clone:
+
+```bash
+git clone https://github.com/ellehelvig/people-leadership-os.git
+cd people-leadership-os
+python3 scripts/check_brief.py --issues-json tests/fixtures/issues-2026-w46.json
+python3 -m unittest discover -s tests -v
+```
+
+If your supported Python installation uses `python` instead of `python3`, use that command consistently.
+
+Expected checker output: `Pass. Every bullet cites an open issue and every owner gap is named.` The test command runs eight tests and ends with `OK`.
+
+The local command checks a saved issue snapshot and makes no GitHub writes or live issue requests. Whether the brief fairly represents those issues still needs human review. The [Actions workflow](.github/workflows/brief-check.yml) checks live issues separately with read-only permissions.
 
 ## What is in here
 
