@@ -21,9 +21,9 @@ Every line in the brief cites the issue it came from.
 
 For how I would set this up in a new role, see [the first 90 days](docs/first-90-days.md).
 
-[Watch](docs/demo.mp4) · [Try](#run-the-brief-check-locally) · [Evidence](briefs/2026-w46-cpo-brief.md)
+[Walkthrough](https://ellehelvig.github.io/walkthroughs.html#leadership-os) · [Try](#run-the-brief-check-locally) · [Evidence](briefs/2026-w46-cpo-brief.md)
 
-The captioned demo uses fictional data. It records a workflow, not production readiness.
+The walkthrough opens in your browser and explains the workflow, what I learned, and its limits using fictional data.
 
 ## How the weekly loop works
 
