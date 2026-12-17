@@ -1,5 +1,7 @@
 # People Leadership OS
 
+Independent portfolio work using fictional data. No measured business outcome or production-readiness claim.
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/plos-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/plos-mobile-light.svg">
@@ -17,13 +19,23 @@ Harbor is a fictional 4,000-person developer-tools company inside a larger paren
 
 > Two decisions need you this week. Both unblock other work. Six issues do not need your time.
 
-Every line in the brief cites the issue it came from.
+Decision bullets in the brief cite their source issues.
 
 For how I would set this up in a new role, see [the first 90 days](docs/first-90-days.md).
 
-[Watch](docs/demo.mp4) · [Try](#run-the-brief-check-locally) · [Evidence](briefs/2026-w46-cpo-brief.md)
+[Walkthrough](https://ellehelvig.github.io/walkthroughs.html#leadership-os) · [Run locally](#run-the-brief-check-locally) · [Evidence](briefs/2026-w46-cpo-brief.md)
 
-The captioned demo uses fictional data. It records a workflow, not production readiness.
+The walkthrough opens in your browser and explains the workflow, what I learned, and its limits using fictional data.
+
+## How this was built
+
+- **Elle Helvig** chose the problem, directed the work, supplied the reference reading behind the framework, and approves what is published here.
+- **GitHub Copilot** drafted the first version of each document and both issue forms, and wrote the weekly brief from the open issues in this repository.
+- **Claude** helped shape the concept, ran checks on the files, created the issues and board from Copilot's sample data, and drafted the edits to the brief, the align-or-diverge framework, and the decision record. Claude also wrote the brief check and its tests.
+
+## What was tested
+
+The saved fictional brief passes the citation/owner checker and its eight tests. See the [dated validation record](docs/portfolio-validation.md). These checks establish source traceability and ownership rules, not whether the brief is a fair summary or improves an executive decision.
 
 ## How the weekly loop works
 
@@ -50,7 +62,7 @@ The brief is only useful if the CPO can trust it. A [GitHub Action](.github/work
 
 It checks three rules from [copilot-instructions.md](.github/copilot-instructions.md):
 
-- Every line in the brief cites an issue.
+- Decision bullets in the brief cite an issue.
 - Every cited issue still exists and is open. A closed issue means the line is stale.
 - Every open issue with no owner is named in the owner-gap note.
 
@@ -77,7 +89,7 @@ The local command checks a saved issue snapshot and makes no GitHub writes or li
 
 | Path | What it is |
 |---|---|
-| [Issues](../../issues) | Twelve open issues: five decision requests and seven signals |
+| [Issues](https://github.com/ellehelvig/people-leadership-os/issues) | Twelve open issues: five decision requests and seven signals |
 | [briefs/2026-w46-cpo-brief.md](briefs/2026-w46-cpo-brief.md) | The weekly brief: Copilot's draft from those issues, edited down to one page |
 | [docs/operating-rhythm.md](docs/operating-rhythm.md) | Weekly, monthly, and quarterly cadence, with who decides what |
 | [docs/align-or-diverge.md](docs/align-or-diverge.md) | Five tests for when a subsidiary adopts the parent company's People programs |
@@ -90,12 +102,6 @@ The local command checks a saved issue snapshot and makes no GitHub writes or li
 - It does not make decisions or replace the CPO's judgment.
 - It does not authorize putting employee data into an AI tool.
 - It does not describe any real company's process.
-
-## How this was built
-
-- **Elle Helvig** chose the problem, directed the work, supplied the reference reading behind the framework, and approves what is published here.
-- **GitHub Copilot** drafted the first version of each document and both issue forms, and wrote the weekly brief from the open issues in this repository.
-- **Claude** helped shape the concept, ran checks on the files, created the issues and board from Copilot's sample data, and drafted the edits to the brief, the align-or-diverge framework, and the decision record. Claude also wrote the brief check and its tests.
 
 ## Author
 
