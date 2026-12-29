@@ -6,7 +6,8 @@ When asked to draft the weekly brief, use the repository's open GitHub issues as
 - Signal versus noise
 - Risks moving
 - Cross-functional asks
-- What I would cut
+- What to cut
+- Closed since last week, when an issue has closed
 
 ## Evidence and attribution
 
@@ -16,7 +17,7 @@ When asked to draft the weekly brief, use the repository's open GitHub issues as
 - Keep observed evidence separate from interpretation. Do not turn a question, estimate, or concern into a confirmed outcome.
 - Do not invent statistics, dates, status changes, decisions, or owners. If an issue does not provide the information, say it is not provided.
 - If an issue's Owner field is empty or says None, flag it as an owner gap. Do not assign an owner on someone's behalf.
-- Do not cite closed issues as current open work unless the user specifically asks for historical context.
+- Do not cite closed issues as current open work unless the user specifically asks for historical context. The exception is a "Closed since last week" section, which cites closed issues only.
 - If open issues conflict, name the conflict and cite both sources. Do not choose which one is correct without evidence.
 
 ## Scope and language

@@ -29,6 +29,10 @@ jobs:
           python-version: "3.12"
       - name: Test the checker
         run: python -m unittest discover -s tests -v
+      - name: Check each simulated week
+        run: python scripts/check_brief.py --all-simulated
+      - name: Check the connected case
+        run: python scripts/check_brief.py --brief examples/connected-case/brief.md --issues-json examples/connected-case/issues.json
       - name: Check the latest brief against open issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -4,7 +4,8 @@ The brief is only useful if the CPO can trust it. This script checks the rules i
 .github/copilot-instructions.md that can be checked mechanically:
 
 1. Every bullet in the brief cites at least one issue, like [#4].
-2. Every cited issue exists and is still open.
+2. Every cited issue exists and is still open. Bullets under a heading that starts
+   with "Closed since" are the exception: those must cite closed issues.
 3. Every open issue with no owner is named in the brief's owner-gap note.
 
 It also lists open issues the brief does not mention, as a prompt for the
@@ -17,6 +18,7 @@ Usage:
     python scripts/check_brief.py                         # live issues via the GitHub API
     python scripts/check_brief.py --issues-json FILE      # offline, from a saved snapshot
     python scripts/check_brief.py --brief briefs/X.md     # a specific brief
+    python scripts/check_brief.py --all-simulated         # each week in simulation/, offline
 
 Live mode reads GITHUB_REPOSITORY and GITHUB_TOKEN, which GitHub Actions sets.
 Standard library only.
@@ -68,7 +70,7 @@ class Report:
     def markdown(self) -> str:
         lines = [f"## Brief check: `{self.brief}`", ""]
         if self.ok:
-            lines.append("**Pass.** Every bullet cites an open issue and every owner gap is named.")
+            lines.append("**Pass.** Every bullet cites an issue in the right state and every owner gap is named.")
         else:
             lines.append(f"**{len(self.errors)} problem(s) to fix before this brief goes to the CPO:**")
             lines.append("")
@@ -126,9 +128,13 @@ def fetch_issues(repo: str, token: str) -> dict[int, Issue]:
 def check(brief_text: str, brief_name: str, issues: dict[int, Issue]) -> Report:
     report = Report(brief_name)
     cited: set[int] = set()
+    cited_closed: set[int] = set()
+    in_closed_section = False
     owner_gap_line = ""
 
     for lineno, line in enumerate(brief_text.splitlines(), start=1):
+        if line.startswith("## "):
+            in_closed_section = line.lower().startswith("## closed since")
         if line.lower().startswith("**owner gap"):
             owner_gap_line = line
         if not line.startswith("- "):
@@ -136,7 +142,7 @@ def check(brief_text: str, brief_name: str, issues: dict[int, Issue]) -> Report:
         refs = [int(n) for n in CITATION.findall(line)]
         if not refs:
             report.errors.append(f"Line {lineno} has no issue citation: \"{line[2:72].strip()}...\"")
-        cited.update(refs)
+        (cited_closed if in_closed_section else cited).update(refs)
 
     for number in sorted(cited):
         issue = issues.get(number)
@@ -144,6 +150,13 @@ def check(brief_text: str, brief_name: str, issues: dict[int, Issue]) -> Report:
             report.errors.append(f"#{number} is cited but does not exist.")
         elif issue.state != "open":
             report.errors.append(f"#{number} ({issue.title}) is cited but closed. Update or drop the line.")
+
+    for number in sorted(cited_closed):
+        issue = issues.get(number)
+        if issue is None:
+            report.errors.append(f"#{number} is cited but does not exist.")
+        elif issue.state != "closed":
+            report.errors.append(f"#{number} ({issue.title}) is listed as closed but is still open.")
 
     open_issues = {n: i for n, i in issues.items() if i.state == "open"}
     gaps = sorted(n for n, i in open_issues.items() if not i.has_owner)
@@ -164,11 +177,31 @@ def check(brief_text: str, brief_name: str, issues: dict[int, Issue]) -> Report:
     return report
 
 
+def check_simulation(root: Path = ROOT) -> int:
+    """Check every simulated week against its own saved snapshot."""
+    briefs = sorted((root / "simulation" / "briefs").glob("*.md"))
+    if not briefs:
+        raise SystemExit("No simulated briefs found.")
+    failed = 0
+    for brief in briefs:
+        week = brief.name.removesuffix("-cpo-brief.md")
+        issues = load_issues_json(root / "simulation" / "issues" / f"{week}.json")
+        report = check(brief.read_text(encoding="utf-8"), str(brief.relative_to(root)), issues)
+        print(report.markdown())
+        failed += not report.ok
+    return 1 if failed else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--brief", type=Path, help="Brief to check. Defaults to the latest in briefs/.")
     parser.add_argument("--issues-json", type=Path, help="Offline issue snapshot instead of the GitHub API.")
+    parser.add_argument("--all-simulated", action="store_true", help="Check each week in simulation/ against its snapshot.")
     args = parser.parse_args(argv)
+    if args.all_simulated:
+        if args.brief or args.issues_json:
+            parser.error("--all-simulated uses its own briefs and snapshots.")
+        return check_simulation()
 
     brief_path = args.brief or latest_brief(ROOT / "briefs")
     if args.issues_json:
