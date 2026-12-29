@@ -44,7 +44,7 @@ Before any use starts, its owner answers three questions in a registered issue:
 
 If any answer is "we don't know," the use waits.
 
-## Trade-offs I am accepting
+## Trade-offs accepted
 
 - **Speed.** Anyone already experimenting will feel slowed down. The two-week registration window is there so they come forward.
 - **Coverage.** The zones do not answer every case. Edge cases come to the owner named under decision 2, and the answers are recorded so the next team does not ask again.

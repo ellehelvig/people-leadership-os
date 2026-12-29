@@ -1,0 +1,29 @@
+[
+  {
+    "number": 203,
+    "title": "[Decision]: Pause ranking-first screening until recruiters record their own view",
+    "state": "open",
+    "labels": [
+      "decision-request"
+    ],
+    "body": "### Owner\n\nTalent Acquisition lead\n\n### Decision needed\n\nShould Larkspur stop showing the screening group before the recruiter records a first view?\n\n### Deadline\n\nBefore the next requisition opens.\n\n### Options considered\n\nKeep the current order; hide the group until the recruiter records a view; stop using the tool.\n\n### Recommendation\n\nHide the group first. Keep the tool while overrides are tracked for one quarter.\n\n### Who must be consulted\n\nLegal, HR systems and the recruiting team.\n\n### Cost of delay\n\nMore candidates are read last because of a field the tool can misread.\n\n### Known facts\n\nOne reversal is one case. It shows the failure is possible, not how often it happens.\n"
+  },
+  {
+    "number": 202,
+    "title": "[Signal]: The screening tool can misread years of experience",
+    "state": "open",
+    "labels": [
+      "signal"
+    ],
+    "body": "### Owner\n\nHR systems lead\n\n### Source\n\nCase LF-2027-0142.\n\n### Evidence\n\nThe tool read 1 year of SQL. The resume shows 4. The tool's known limits already include this field.\n\n### Confidence\n\nHigh for this case. Unknown for others.\n\n### Who it affects\n\nCandidates whose experience was read from the same field.\n\n### Suggested next step\n\nCheck a sample of applications in the last group against their resumes.\n\n### Interpretation\n\nThis may not be a one-off. Nobody has checked.\n"
+  },
+  {
+    "number": 201,
+    "title": "[Signal]: A screening decision was reversed on review",
+    "state": "closed",
+    "labels": [
+      "signal"
+    ],
+    "body": "### Owner\n\nTalent Acquisition lead\n\n### Source\n\nCase LF-2027-0142.\n\n### Evidence\n\nA second recruiter changed the decision after a data correction. The review took 11 days.\n\n### Confidence\n\nHigh.\n\n### Who it affects\n\nOne fictional candidate.\n\n### Suggested next step\n\nNone for the candidate, who moved to a recruiter screen.\n\n### Interpretation\n\nThe review worked. The cause is tracked in #202.\n"
+  }
+]
